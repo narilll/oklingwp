@@ -41,3 +41,48 @@ function mbc_enqueue_styles() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'mbc_enqueue_styles', 20 );
+
+/* ---------------------------------------------------------------------------
+ * Slider v záhlaví (MetaSlider)
+ * --------------------------------------------------------------------------
+ * Fotky se spravují v pluginu MetaSlider (přidávání/mazání/pořadí).
+ * Tady je jen propojení: v Přizpůsobit → "Slider v záhlaví" zadáš ID slideru
+ * a child header.php pak místo klasického obrázku záhlaví vykreslí slider.
+ * Necháš-li ID prázdné, použije se původní obrázek záhlaví (fallback).
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Vrátí nastavené ID MetaSlideru pro záhlaví (0 = nenastaveno).
+ *
+ * @return int
+ */
+function mbc_get_header_slider_id() {
+	return absint( get_theme_mod( 'mbc_header_slider_id', 0 ) );
+}
+
+/**
+ * Registruje v Customizeru sekci a pole pro ID slideru v záhlaví.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer.
+ */
+function mbc_customize_register( $wp_customize ) {
+	$wp_customize->add_section( 'mbc_header_slider', array(
+		'title'    => __( 'Slider v záhlaví', 'minimalistblogger-child' ),
+		'priority' => 35,
+	) );
+
+	$wp_customize->add_setting( 'mbc_header_slider_id', array(
+		'default'           => 0,
+		'sanitize_callback' => 'absint',
+		'transport'         => 'refresh',
+	) );
+
+	$wp_customize->add_control( 'mbc_header_slider_id', array(
+		'label'       => __( 'MetaSlider ID', 'minimalistblogger-child' ),
+		'description' => __( 'ID slideru z MetaSlideru (MetaSlider → vyber slider → číslo v adrese ?id=…). Prázdné = klasický obrázek záhlaví.', 'minimalistblogger-child' ),
+		'section'     => 'mbc_header_slider',
+		'type'        => 'number',
+		'input_attrs' => array( 'min' => 0, 'step' => 1 ),
+	) );
+}
+add_action( 'customize_register', 'mbc_customize_register' );
