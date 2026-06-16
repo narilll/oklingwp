@@ -4,7 +4,7 @@ Theme URI: https://example.com/minimalistblogger-child
 Description: Child theme for MinimalistBlogger - custom fonts.
 Author: tomas
 Template: minimalistblogger
-Version: 1.0.9
+Version: 1.0.10
 */
 
 /* ---------------------------------------------------------------------------
@@ -104,13 +104,24 @@ h2.entry-title a:active,
 }
 /* Sloupce mají padding 50px nahoře/dole; záporným marginem mezeru stáhneme na
    rozumnou hodnotu, padding dává odstup od horního/dolního okraje patičky. */
+/* Horní a dolní full-width text na 14px (jako zbytek patičky). */
+.footer-fullwidth-top,
+.footer-fullwidth-bottom {
+	font-size: 14px;
+}
 .footer-fullwidth-top {
 	padding-top: 50px;
-	margin-bottom: -42px;   /* sloupce mají 50px padding-top -> mezera ~8px */
+	margin-bottom: 0;
 }
 .footer-fullwidth-bottom {
-	margin-top: -42px;      /* sloupce mají 50px padding-bottom -> mezera ~8px */
+	margin-top: 0;
+	padding-top: 10px;
 	padding-bottom: 50px;
+}
+
+/* Sloupce: zrušit spodní padding (parent má padding: 50px 0). */
+.footer-column-three {
+	padding-bottom: 0;
 }
 
 /* Všechny widgety ve 3 sloupcích patičky bílé (parent dává odstavcům ve
