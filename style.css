@@ -22,7 +22,7 @@ Version: 1.0.0
 
 :root {
 	--body-font: "Source Serif 4", Georgia, "Times New Roman", serif;
-	--heading-font: "Playfair Display", Georgia, "Times New Roman", serif;
+	--heading-font: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 /* --- Tělo / běžný text (parent: Lato) --- */
