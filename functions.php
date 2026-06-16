@@ -86,3 +86,33 @@ function mbc_customize_register( $wp_customize ) {
 	) );
 }
 add_action( 'customize_register', 'mbc_customize_register' );
+
+/* ---------------------------------------------------------------------------
+ * Full-width widget oblasti v patičce (nad a pod 3 sloupci)
+ * --------------------------------------------------------------------------
+ * Dvě nové oblasti pro widgety na celou šířku patičky. Vlož do nich např.
+ * widget "Text"/"Block: Odstavec". Spravuje se v Vzhled → Widgety.
+ * Markup je sjednocený s parent footer widgety (section.fbox.widget).
+ * ------------------------------------------------------------------------- */
+function mbc_register_footer_fullwidth_widgets() {
+	register_sidebar( array(
+		'name'          => __( 'Patička – nad sloupci (celá šířka)', 'minimalistblogger-child' ),
+		'id'            => 'footer-fullwidth-top',
+		'description'   => __( 'Widget na celou šířku NAD třemi sloupci v patičce.', 'minimalistblogger-child' ),
+		'before_widget' => '<section id="%1$s" class="fbox widget footer-fullwidth-widget %2$s">',
+		'after_widget'  => '</section>',
+		'before_title'  => '<div class="swidget"><h3 class="widget-title">',
+		'after_title'   => '</h3></div>',
+	) );
+
+	register_sidebar( array(
+		'name'          => __( 'Patička – pod sloupci (celá šířka)', 'minimalistblogger-child' ),
+		'id'            => 'footer-fullwidth-bottom',
+		'description'   => __( 'Widget na celou šířku POD třemi sloupci v patičce.', 'minimalistblogger-child' ),
+		'before_widget' => '<section id="%1$s" class="fbox widget footer-fullwidth-widget %2$s">',
+		'after_widget'  => '</section>',
+		'before_title'  => '<div class="swidget"><h3 class="widget-title">',
+		'after_title'   => '</h3></div>',
+	) );
+}
+add_action( 'widgets_init', 'mbc_register_footer_fullwidth_widgets' );

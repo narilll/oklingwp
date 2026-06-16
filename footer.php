@@ -17,6 +17,13 @@
 <footer id="colophon" class="site-footer clearfix">
 
 	<div class="content-wrap">
+
+		<?php if ( is_active_sidebar( 'footer-fullwidth-top' ) ) : ?>
+		<div class="footer-fullwidth footer-fullwidth-top">
+			<?php dynamic_sidebar( 'footer-fullwidth-top' ); ?>
+		</div>
+		<?php endif; ?>
+
 		<?php if ( is_active_sidebar( 'footerwidget-1' ) ) : ?>
 		<div class="footer-column-wrapper">
 			<div class="footer-column-three footer-column-left">
@@ -37,6 +44,12 @@
 <?php endif; ?>
 
 </div>
+
+	<?php if ( is_active_sidebar( 'footer-fullwidth-bottom' ) ) : ?>
+	<div class="footer-fullwidth footer-fullwidth-bottom">
+		<?php dynamic_sidebar( 'footer-fullwidth-bottom' ); ?>
+	</div>
+	<?php endif; ?>
 
 <div class="site-info">
 	<?php echo esc_html('&copy;', 'minimalistblogger') ?> <?php echo esc_html(date('Y')); ?> <?php bloginfo( 'name' ); ?>
