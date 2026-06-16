@@ -4,7 +4,7 @@ Theme URI: https://example.com/minimalistblogger-child
 Description: Child theme for MinimalistBlogger - custom fonts.
 Author: tomas
 Template: minimalistblogger
-Version: 1.0.4
+Version: 1.0.5
 */
 
 /* ---------------------------------------------------------------------------
@@ -73,16 +73,10 @@ h2.entry-title a:active,
 	display: none;
 }
 
-/* Roztáhnout slider i fotky na celou šířku kontejneru (MetaSlider jinak
-   obrázek centruje na ~93 % šířky kvůli smart cropu). */
-.mbc-header-slider .metaslider,
-.mbc-header-slider .metaslider .flexslider,
-.mbc-header-slider .metaslider .slides,
-.mbc-header-slider .metaslider .slides > li {
-	width: 100% !important;
-	max-width: 100% !important;
-}
-
+/* Roztáhnout FOTKU na celou šířku kontejneru (MetaSlider ji jinak centruje na
+   ~93 % kvůli smart cropu). DŮLEŽITÉ: měníme jen <img>, NIKOLI šířky vnitřních
+   kontejnerů slideru (.slides / li) — ty si dopočítává FlexSlider v JS a jejich
+   přepsání rozbije pozicování (slidy se naskládají a translate je odsune mimo). */
 .mbc-header-slider .metaslider .slides img {
 	width: 100% !important;
 	max-width: 100% !important;
