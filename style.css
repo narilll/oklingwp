@@ -4,7 +4,7 @@ Theme URI: https://example.com/minimalistblogger-child
 Description: Child theme for MinimalistBlogger - custom fonts.
 Author: tomas
 Template: minimalistblogger
-Version: 1.0.10
+Version: 1.0.11
 */
 
 /* ---------------------------------------------------------------------------
@@ -89,49 +89,45 @@ h2.entry-title a:active,
 	clear: both;        /* nesmí se zalomit vedle plovoucích sloupců */
 	width: 100%;
 }
-/* Celý obsah widgetu bílý (patička má černé pozadí). */
-.footer-fullwidth,
-.footer-fullwidth * {
-	color: #fff;
-}
-/* Reset 4% paddingu z .fbox, aby byl widget zleva zarovnaný s prvním sloupcem
-   (sloupce parent resetuje stejně). */
+/* Reset 4% paddingu z .fbox, aby byl widget zleva zarovnaný s prvním sloupcem. */
 .footer-fullwidth .fbox {
 	float: none;
 	width: 100%;
 	padding: 0;
 	margin: 0;
 }
-/* Sloupce mají padding 50px nahoře/dole; záporným marginem mezeru stáhneme na
-   rozumnou hodnotu, padding dává odstup od horního/dolního okraje patičky. */
-/* Horní a dolní full-width text na 14px (jako zbytek patičky). */
+
+/* Barvy: text jemná šedá jako zbytek šablony, titulky a odkazy bílé (kontrast).
+   Sloupce si grafiku berou z parentu (p = #656565), tady jen full-width oblasti. */
+.footer-fullwidth,
+.footer-fullwidth .textwidget,
+.footer-fullwidth p,
+.footer-fullwidth li {
+	color: #656565;
+}
+.footer-fullwidth .widget-title,
+.footer-fullwidth a {
+	color: #fff;
+}
+
+/* Horní a dolní full-width text 14px (jako sloupce). */
 .footer-fullwidth-top,
 .footer-fullwidth-bottom {
 	font-size: 14px;
 }
-.footer-fullwidth-top {
-	padding-top: 50px;
-	margin-bottom: 0;
-}
-.footer-fullwidth-bottom {
-	margin-top: 0;
-	padding-top: 10px;
-	padding-bottom: 50px;
-}
 
-/* Sloupce: zrušit spodní padding (parent má padding: 50px 0). */
+/* Vyvážené rozestupy: sloupcům zrušíme vertikální padding a rytmus řídíme na
+   full-width řádcích — stejná mezera ~30px nad i pod sloupci, plus odstup od
+   horního okraje patičky a od copyrightu. */
 .footer-column-three {
+	padding-top: 0;
 	padding-bottom: 0;
 }
-
-/* Všechny widgety ve 3 sloupcích patičky bílé (parent dává odstavcům ve
-   sloupcích šedou #656565). */
-.footer-column-three,
-.footer-column-three p,
-.footer-column-three li,
-.footer-column-three span,
-.footer-column-three a,
-.footer-column-three .widget-title,
-.footer-column-three .textwidget {
-	color: #fff;
+.footer-fullwidth-top {
+	padding-top: 45px;
+	margin-bottom: 30px;
+}
+.footer-fullwidth-bottom {
+	margin-top: 30px;
+	padding-bottom: 45px;
 }
