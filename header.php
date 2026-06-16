@@ -26,31 +26,31 @@
 	<div id="page" class="site">
 
 		<header id="masthead" class="sheader site-header clearfix">
-			<div class="content-wrap">
+			<div class="content-wrap mbc-header-inner">
+
+				<?php // CHILD: logo (pokud je nahrané) zobrazíme VEDLE názvu, ne místo něj. ?>
 				<?php if ( has_custom_logo() ) : ?>
-				<div class="site-branding branding-logo">
+				<div class="mbc-site-logo">
 					<?php the_custom_logo(); ?>
 				</div>
-			<?php else : ?>
-			<div class="site-branding">
-				<!-- If frontpage, make title h1 -->
-				<?php if ( is_front_page() && is_home() ) : ?>
-				<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
-			<?php else : ?>
-			<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-			<?php
-			endif;
-			$description = esc_html( get_bloginfo( 'description', 'display' ) );
-			if ( $description || is_customize_preview() ) : ?>
-			<p class="site-description"><?php echo $description; ?></p>
-			<?php
-			endif;
-			?>
+				<?php endif; ?>
+
+				<div class="site-branding">
+					<!-- If frontpage, make title h1 -->
+					<?php if ( is_front_page() && is_home() ) : ?>
+					<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
+				<?php else : ?>
+				<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
+				<?php
+				endif;
+				$description = esc_html( get_bloginfo( 'description', 'display' ) );
+				if ( $description || is_customize_preview() ) : ?>
+				<p class="site-description"><?php echo $description; ?></p>
+				<?php
+				endif;
+				?>
+			</div>
 		</div>
-		<?php
-		endif;
-		?>
-	</div>
 	<nav id="primary-site-navigation" class="primary-menu main-navigation clearfix">
 		<a href="#" id="pull" class="smenu-hide toggle-mobile-menu menu-toggle" aria-controls="secondary-menu" aria-expanded="false"><?php esc_html_e( 'Menu', 'minimalistblogger' ); ?></a>
 		<div class="content-wrap text-center">

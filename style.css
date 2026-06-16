@@ -4,7 +4,7 @@ Theme URI: https://example.com/minimalistblogger-child
 Description: Child theme for MinimalistBlogger - custom fonts.
 Author: tomas
 Template: minimalistblogger
-Version: 1.0.12
+Version: 1.0.13
 */
 
 /* ---------------------------------------------------------------------------
@@ -131,4 +131,40 @@ h2.entry-title a:active,
 	/* clear:both spotřebuje margin-top, proto mezeru dáváme přes padding-top */
 	padding-top: 30px;
 	padding-bottom: 45px;
+}
+
+/* --- Logo v hlavičce vedle názvu (na mobilu nad názvem) ------------------- */
+/* Desktop: logo vlevo, název zůstává vycentrovaný v plné šířce hlavičky. */
+.mbc-header-inner {
+	position: relative;
+}
+.mbc-site-logo {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.mbc-site-logo .custom-logo-link {
+	display: block;
+	margin: 0;
+}
+.mbc-site-logo .custom-logo {
+	display: block;
+	width: auto;
+	height: auto;
+	max-height: 100px;   /* uprav podle velikosti loga */
+}
+
+/* Mobil/tablet (kde se hroutí i menu): logo nad název, vše vycentrované. */
+@media screen and (max-width: 1023px) {
+	.mbc-site-logo {
+		position: static;
+		transform: none;
+		margin: 25px 0 0;
+		text-align: center;
+	}
+	.mbc-site-logo .custom-logo {
+		margin: 0 auto;
+		max-height: 80px;
+	}
 }
