@@ -4,7 +4,7 @@ Theme URI: https://example.com/minimalistblogger-child
 Description: Child theme for MinimalistBlogger - custom fonts.
 Author: tomas
 Template: minimalistblogger
-Version: 1.0.11
+Version: 1.0.12
 */
 
 /* ---------------------------------------------------------------------------
@@ -128,6 +128,7 @@ h2.entry-title a:active,
 	margin-bottom: 30px;
 }
 .footer-fullwidth-bottom {
-	margin-top: 30px;
+	/* clear:both spotřebuje margin-top, proto mezeru dáváme přes padding-top */
+	padding-top: 30px;
 	padding-bottom: 45px;
 }
