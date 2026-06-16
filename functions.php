@@ -17,7 +17,7 @@ function mbc_enqueue_styles() {
 	// 1) Fonty (Google Fonts). Uprav rodinu/váhy podle potřeby v style.css.
 	wp_enqueue_style(
 		'mbc-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap',
 		array(),
 		null
 	);
