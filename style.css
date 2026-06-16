@@ -23,6 +23,8 @@ Version: 1.0.0
 :root {
 	--body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--heading-font: "Playfair Display", Georgia, "Times New Roman", serif;
+	/* Mezera pod odstavci v obsahu příspěvku (parent má 1.5em). Sniž/zvyš dle chuti. */
+	--paragraph-spacing: 0.75em;
 }
 
 /* --- Tělo / běžný text (parent: Lato) --- */
@@ -58,4 +60,9 @@ h2.entry-title a:active,
 .comments-area .comments-title,
 #comments h3#reply-title {
 	font-family: var(--heading-font);
+}
+
+/* --- Menší rozestup mezi odstavci v obsahu (parent: p { margin: 0 0 1.5em }) --- */
+.entry-content p {
+	margin-bottom: var(--paragraph-spacing);
 }
