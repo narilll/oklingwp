@@ -11,6 +11,14 @@
  */
 
 ?>
+
+	<?php // CHILD: widget na celou šířku pod textem, ještě uvnitř #content. ?>
+	<?php if ( is_active_sidebar( 'content-bottom-fullwidth' ) ) : ?>
+	<div class="content-bottom-fullwidth">
+		<?php dynamic_sidebar( 'content-bottom-fullwidth' ); ?>
+	</div>
+	<?php endif; ?>
+
 </div>
 </div><!-- #content -->
 
