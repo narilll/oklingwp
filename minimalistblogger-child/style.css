@@ -1,0 +1,324 @@
+/*
+Theme Name: MinimalistBlogger Child
+Theme URI: https://example.com/minimalistblogger-child
+Description: Child theme for MinimalistBlogger - custom fonts.
+Author: tomas
+Template: minimalistblogger
+Version: 1.0.25
+*/
+
+/* ---------------------------------------------------------------------------
+   Custom fonts
+   --------------------------------------------------------------------------
+   Fonty se NAČÍTAJÍ ve functions.php (wp_enqueue_style 'mbc-google-fonts').
+   Zde se APLIKUJÍ. Selektory zrcadlí parent šablonu MinimalistBlogger
+   (wp-content/themes/minimalistblogger/style.css), aby měly stejnou nebo vyšší
+   specificitu — protože náš styl se načítá jako poslední, vyhraje pořadím.
+
+   Chceš jiné fonty? Změň:
+     1) rodiny níže (--body-font / --heading-font, resp. font-family),
+     2) URL Google Fonts ve functions.php tak, aby fonty odpovídaly.
+--------------------------------------------------------------------------- */
+
+:root {
+	--body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--heading-font: "Playfair Display", Georgia, "Times New Roman", serif;
+	/* Mezera pod odstavci v obsahu příspěvku (parent má 1.5em). Sniž/zvyš dle chuti. */
+	--paragraph-spacing: 0.75em;
+}
+
+/* --- Tělo / běžný text (parent: Lato) --- */
+body,
+code,
+html,
+kbd,
+pre,
+samp,
+input,
+select,
+textarea,
+button,
+.entry-meta,
+article .entry-content {
+	font-family: var(--body-font);
+}
+
+/* --- Nadpisy a titulky (parent: Merriweather) --- */
+article h1,
+article h2,
+article h3,
+article h4,
+article h5,
+article h6,
+.site-branding .site-title,
+h1.entry-title,
+h2.entry-title,
+h2.entry-title a:hover,
+h2.entry-title a:active,
+.search-no-results h1,
+.error404 h1,
+.comments-area .comments-title,
+#comments h3#reply-title {
+	font-family: var(--heading-font);
+}
+
+/* --- Menší rozestup mezi odstavci v obsahu (parent: p { margin: 0 0 1.5em }) --- */
+.entry-content p {
+	margin-bottom: var(--paragraph-spacing);
+}
+
+/* --- Obsah na celou šířku (bez pravého sloupce) --------------------------- */
+/* Parent má dvousloupcový float layout: .featured-content 66 % + 4 % mezera,
+   .featured-sidebar 30 %. Pravý sloupec je vypnutý (functions.php +
+   sidebar.php), takže obsahu dáme plnou šířku kontejneru .content-wrap. */
+.featured-content {
+	width: 100%;
+	margin-right: 0;
+	float: none;
+	/* DŮLEŽITÉ: slider/obrázek v záhlaví (.bottom-header-wrapper) je float:left
+	   a jeho .content-wrap ho neuklízí. Dokud byl obsah taky float:left, řadil
+	   se pod něj sám; jako blok by se mu ale podložil. Proto clear. */
+	clear: both;
+}
+
+/* Odstup textového bloku od slideru v záhlaví (parent má 45px). Chceš jinou
+   mezeru? Stačí změnit tohle jedno číslo. */
+.bottom-header-wrapper {
+	margin-bottom: 20px;
+}
+
+/* --- Widget oblast pod obsahem, nad patičkou ------------------------------ */
+/* Vypisuje se v child footer.php uvnitř #content > .content-wrap. Vzhled
+   (rámeček + nadpis vysazený na horní hranu) přebíráme z parent .swidgets-wrap,
+   aby widget vypadal stejně jako widgety v patičce. */
+.content-bottom-fullwidth {
+	clear: both;        /* nesmí se zalomit vedle plovoucího obsahu */
+	width: 100%;
+}
+/* Rušíme jen float z parent .widget. POZOR: padding nechat! Parent vytahuje
+   nadpis přes .sidebar-title-border { margin-top: -33px } na horní okraj
+   rámečku a bez vnitřního paddingu (.swidgets-wrap: 20px) by nadpis vylezl
+   mimo box a kolidoval s článkem nad ním. */
+.content-bottom-fullwidth .widget {
+	float: none;
+}
+/* Štítky vedle sebe, ne pod sebou (parent dává .widget ul li width: 100%). */
+.content-bottom-fullwidth .wp-block-tag-cloud a,
+.content-bottom-fullwidth .tagcloud a {
+	display: inline-block;
+	margin: 0 8px 8px 0;
+}
+
+/* Nadpis vložený jako BLOK (Nadpis uvnitř skupiny) — u klasického widgetu se
+   titulek obalí přes before_title z registrace oblasti, ale blokové widgety
+   pole "Titulek" nemají, takže se nadpis přidává jako blok a přišel by o styl.
+   Parent tenhle případ řeší jen pro `#secondary` a `.header-widgets-three`
+   (style.css, minifikovaný konec) — pro naši oblast to dopisujeme. Hodnoty
+   zrcadlí parent, ať nadpis sedí na rámečku stejně jako u ostatních widgetů.
+   Varianty selektoru pokrývají skupinu s i bez vnitřního kontejneru
+   (liší se podle verze WP) a h2 i h3. */
+.content-bottom-fullwidth .wp-block-group > h2:first-child,
+.content-bottom-fullwidth .wp-block-group > h3:first-child,
+.content-bottom-fullwidth .wp-block-group div > h2:first-child,
+.content-bottom-fullwidth .wp-block-group div > h3:first-child {
+	display: table;
+	margin: -30px auto 15px auto;
+	padding: 0 20px;
+	background: #fff;
+	text-align: center;
+	line-height: 130%;
+	font-size: 17px;
+	font-weight: 500;
+	text-transform: uppercase;
+	color: #2b2b2b;
+}
+
+/* --- Slider v záhlaví (MetaSlider) --------------------------------------- */
+/* Skrýt boční navigační šipky */
+.mbc-header-slider .flex-direction-nav {
+	display: none;
+}
+
+/* Tečky (přepínání slidů): MetaSlider je pozicuje absolutně 27px POD fotkou,
+   takže visí mimo box slideru a mezeru pod ním opticky rozpůlí — tečky pak
+   "plavou" doprostřed. Vracíme je do toku, aby patřily ke slideru a výška
+   slideru je zahrnovala; odstup od textu pak řídí margin-bottom na
+   .bottom-header-wrapper (viz sekce s celou šířkou obsahu).
+   Selektor má tři třídy schválně: MetaSlider má v public.css
+   `.metaslider .flex-control-nav { margin: auto }` a načítá se PO nás, takže
+   při stejné specificitě by margin vyhrál on. */
+.mbc-header-slider .metaslider .flex-control-nav {
+	position: static;
+	margin-top: 8px;
+}
+
+/* A protože tečky visely mimo box, rezervuje si na ně FlexSlider místo pod
+   sliderem — MetaSlider to v public.css dělá přes
+   `.metaslider .flexslider { margin: 0 0 40px }`. Když jsou tečky v toku, je
+   z těch 40px mrtvé místo, které mezeru pod sliderem zdvojnásobí. Nulujeme;
+   odstup od textu tak zůstává jen na .bottom-header-wrapper.
+   Opět tři třídy — public.css se načítá po nás. */
+.mbc-header-slider .metaslider .flexslider {
+	margin-bottom: 0;
+}
+
+/* Roztáhnout FOTKU na celou šířku kontejneru (MetaSlider ji jinak centruje na
+   ~93 % kvůli smart cropu). DŮLEŽITÉ: měníme jen <img>, NIKOLI šířky vnitřních
+   kontejnerů slideru (.slides / li) — ty si dopočítává FlexSlider v JS a jejich
+   přepsání rozbije pozicování (slidy se naskládají a translate je odsune mimo). */
+.mbc-header-slider .metaslider .slides img {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	display: block;
+}
+
+/* --- Full-width widgety v patičce (nad / pod 3 sloupci) ------------------- */
+.footer-fullwidth {
+	clear: both;        /* nesmí se zalomit vedle plovoucích sloupců */
+	width: 100%;
+}
+/* Reset 4% paddingu z .fbox, aby byl widget zleva zarovnaný s prvním sloupcem. */
+.footer-fullwidth .fbox {
+	float: none;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+/* Barvy: text v patičce bílý (parent dává odstavcům šedou #656565 nad černým
+   pozadím). Přepisujeme full-width oblasti i 3 sloupce na bílou. */
+.footer-fullwidth,
+.footer-fullwidth .textwidget,
+.footer-fullwidth p,
+.footer-fullwidth li,
+.footer-column-three p {
+	color: #fff;
+}
+.footer-fullwidth .widget-title,
+.footer-fullwidth a {
+	color: #fff;
+}
+
+/* Horní a dolní full-width text 14px (jako sloupce). */
+.footer-fullwidth-top,
+.footer-fullwidth-bottom {
+	font-size: 14px;
+}
+
+/* Vyvážené rozestupy: sloupcům zrušíme vertikální padding a rytmus řídíme na
+   full-width řádcích — stejná mezera ~30px nad i pod sloupci, plus odstup od
+   horního okraje patičky a od copyrightu. */
+.footer-column-three {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+.footer-fullwidth-top {
+	padding-top: 45px;
+	margin-bottom: 30px;
+}
+.footer-fullwidth-bottom {
+	/* clear:both spotřebuje margin-top, proto mezeru dáváme přes padding-top */
+	padding-top: 30px;
+	padding-bottom: 45px;
+}
+
+/* --- Menu: aktivní položka stejným řezem jako zbytek --------------------- */
+/* Parent šablona zvýrazňuje aktuální (current) položku menu silnějším řezem
+   (font-weight: 500) — na homepage je to první odkaz, proto působí "tučně".
+   Srovnáme ji na 400 jako ostatní položky. Specificita zrcadlí parent
+   (.main-navigation ul li.current-menu-item > a), child se načítá poslední. */
+.main-navigation ul li.current-menu-item > a {
+	font-weight: 400;
+}
+
+/* --- Přilepené menu při scrollování --------------------------------------- */
+/* Zapíná se v Přizpůsobit → Menu (třída .mbc-sticky-nav na <body>).
+   Trik: přilepíme celou hlavičku, ale s NEGATIVNÍM top o výšku bloku s logem —
+   ten se tak vysune nad okraj obrazovky a viditelná zůstane jen lišta s menu
+   (na mobilu lišta s hamburgerem, protože .main-navigation je pod 1024px
+   skrytá). Výhoda proti position:fixed: prvek zůstává v toku, takže obsah
+   nepodskočí a není potřeba žádná výplň.
+
+   Proč nelze přilepit jen <nav>: sticky prvek se drží pouze v rámci svého
+   rodiče, a hlavička končí hned pod menu — nav by se odlepil po ~50 px.
+
+   Výšku bloku s logem dopočítává js/sticky-nav.js do --mbc-sticky-offset
+   (závisí na velikosti loga, délce názvu a šířce okna). Bez JS je 0 =
+   přilepí se celá hlavička včetně loga, tedy nic rozbitého. */
+:root {
+	--mbc-sticky-offset: 0px;
+}
+.mbc-sticky-nav .sheader {
+	position: sticky;
+	top: calc(0px - var(--mbc-sticky-offset));
+	/* Pod #mobile-menu-overlay (999) a #smobile-menu, nad obsahem. */
+	z-index: 900;
+}
+
+/* Přihlášenému uživateli nesmí menu zmizet pod fixní admin lištou.
+   (Pod 601 px lišta scrolluje s obsahem, tam se neřeší.) */
+@media screen and (min-width: 783px) {
+	.admin-bar.mbc-sticky-nav .sheader {
+		top: calc(32px - var(--mbc-sticky-offset));
+	}
+}
+@media screen and (min-width: 601px) and (max-width: 782px) {
+	.admin-bar.mbc-sticky-nav .sheader {
+		top: calc(46px - var(--mbc-sticky-offset));
+	}
+}
+
+/* --- Oddělovače v tříúrovňovém podmenu ------------------------------------ */
+/* BUG v parent šabloně: oddělovače položek podmenu dělá
+   `.site-header ul ul li a { border-top: 1px solid #000 }` a první položce se
+   okraj ruší přes `.site-header ul ul li:first-of-type a { border-top: 0 }`.
+   Tam je ale POTOMKOVSKÝ kombinátor (mezera) místo `>`, takže se to u
+   tříúrovňového menu chytne i na odkazy hluboko uvnitř: když má první položka
+   podmenu vlastní děti, přijdou o oddělovače všechny (u nás celé
+   "Texty → Düdžom Tersar", zatímco sousední "Ostatní" je má, protože není
+   první).
+
+   Oddělovač vracíme všem, které nejsou první ve svém seznamu — `> a` míří jen
+   na vlastní odkaz položky, takže vnořené úrovně neovlivní. Specificita
+   (0,2,4) je stejná jako u parent pravidla, child se načítá později → vyhraje.
+   Mobilní menu (#smobile-menu) je mimo .site-header, takže zůstává nedotčené. */
+.site-header ul ul li:not(:first-of-type) > a {
+	border-top: 1px solid #000;
+}
+
+/* --- Logo v hlavičce vedle názvu (na mobilu nad názvem) ------------------- */
+/* Desktop: logo vlevo, název zůstává vycentrovaný v plné šířce hlavičky. */
+.mbc-header-inner {
+	position: relative;
+}
+.mbc-site-logo {
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.mbc-site-logo .custom-logo-link {
+	display: block;
+	margin: 0;
+}
+.mbc-site-logo .custom-logo {
+	display: block;
+	width: auto;
+	height: auto;
+	max-height: 130px;   /* uprav podle velikosti loga */
+}
+
+/* Mobil/tablet (kde se hroutí i menu): logo nad název, vše vycentrované. */
+@media screen and (max-width: 1023px) {
+	.mbc-site-logo {
+		position: static;
+		transform: none;
+		margin: 25px 0 0;
+		text-align: center;
+	}
+	.mbc-site-logo .custom-logo {
+		margin: 0 auto;
+		max-height: 100px;
+	}
+}
